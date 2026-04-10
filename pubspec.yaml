@@ -40,17 +40,29 @@ dependencies:
   url_launcher: ^6.2.2
   intl: ^0.19.0
   persistent_bottom_nav_bar: ^6.2.1
+  dartz: ^0.10.1
+  http: ^1.2.1
+  shared_preferences: ^2.2.3
+  fluttertoast: ^8.2.4
+  dio: ^5.7.0
+  flutter_secure_storage: ^9.2.2
+  riverpod_annotation: ^2.3.5
+  freezed_annotation: ^2.4.4
+  geolocator: ^13.0.2
+  permission_handler: ^11.3.1
+  pdf: ^3.10.8
+  printing: ^5.12.0
+  path_provider: ^2.1.2
+  share_plus: ^7.2.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  riverpod_generator: ^2.4.3
+  build_runner: ^2.4.13
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

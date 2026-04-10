@@ -11,20 +11,14 @@ class SlotLegend extends StatelessWidget {
     return Row(
       children: [
         SlotLegendItem(
-          color: AppColors.surface,
-          borderColor: AppColors.border,
-          label: 'Available',
-        ),
-        const SizedBox(width: AppSpacing.md),
-        SlotLegendItem(
           color: AppColors.primary,
           borderColor: AppColors.primary,
           label: 'Selected',
         ),
         const SizedBox(width: AppSpacing.md),
         SlotLegendItem(
-          color: AppColors.surfaceVariant,
-          borderColor: AppColors.border,
+          color: Colors.grey.shade200,
+          borderColor: Colors.grey.shade300,
           label: 'Booked',
         ),
       ],

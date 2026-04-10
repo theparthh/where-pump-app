@@ -1,6 +1,5 @@
 import '../model/onboarding_model.dart';
 
-/// State for onboarding screen
 class OnboardingState {
   final int currentPage;
   final List<OnboardingPageModel> pages;

@@ -26,12 +26,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   void _handleResetPassword() {
     if (_formKey.currentState!.validate()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppStrings.passwordResetSent),
-          backgroundColor: AppColors.success,
+        const SnackBar(
+          content: Text('Coming soon'),
+          backgroundColor: AppColors.info,
         ),
       );
-      Navigator.pop(context);
     }
   }
 

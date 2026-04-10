@@ -32,27 +32,12 @@ class SlotBadge extends StatelessWidget {
         children: [
           const Icon(Icons.access_time, size: 16, color: AppColors.accent),
           const SizedBox(width: AppSpacing.sm),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '$startTime - $endTime',
-                style: AppTextStyles.labelMedium.copyWith(
-                  color: AppColors.accent,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              if (pumpNumber != null) ...[
-                const SizedBox(height: 2),
-                Text(
-                  'Pump $pumpNumber',
-                  style: AppTextStyles.labelSmall.copyWith(
-                    color: AppColors.accent,
-                  ),
-                ),
-              ],
-            ],
+          Text(
+            startTime,
+            style: AppTextStyles.labelMedium.copyWith(
+              color: AppColors.accent,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),

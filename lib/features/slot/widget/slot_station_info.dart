@@ -39,19 +39,7 @@ class SlotStationInfo extends StatelessWidget {
               children: [
                 Text(station.name, style: AppTextStyles.h4),
                 const SizedBox(height: 4),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.location_on,
-                      size: 14,
-                      color: AppColors.textSecondary,
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text(station.area, style: AppTextStyles.bodySmall),
-                    ),
-                  ],
-                ),
+                Text(station.area, style: AppTextStyles.bodySmall),
               ],
             ),
           ),

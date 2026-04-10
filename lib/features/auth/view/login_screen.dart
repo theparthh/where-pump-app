@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/utils/responsive_utils.dart';
@@ -6,15 +8,18 @@ import '../../common/theme/app_text_styles.dart';
 import '../../common/theme/app_spacing.dart';
 import '../../common/widgets/custom_button.dart';
 import '../../common/widgets/custom_text_field.dart';
+import '../controller/auth_controller.dart';
+import '../state/login_state.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
+class _LoginScreenState extends ConsumerState<LoginScreen>
+    with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -36,7 +41,8 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.3),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _animationController, curve: Curves.easeOut));
+    ).animate(
+        CurvedAnimation(parent: _animationController, curve: Curves.easeOut));
     _animationController.forward();
   }
 
@@ -50,21 +56,51 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
 
   void _handleLogin() {
     if (_formKey.currentState!.validate()) {
-      Navigator.pushReplacementNamed(context, '/home');
+      ref.read(loginControllerProvider.notifier).login(
+            email: _emailController.text.trim(),
+            password: _passwordController.text,
+          );
+    }
+  }
+
+  void _onStateChanged(LoginState? prev, LoginState next) {
+    if (next.isSuccess) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          Fluttertoast.showToast(msg: 'Login successful!');
+        } catch (_) {}
+        Navigator.pushReplacementNamed(context, '/home');
+      });
+    } else if (next.isFailure) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          Fluttertoast.showToast(
+            msg: next.errorMessage ?? 'Login failed',
+            backgroundColor: Colors.red,
+            textColor: Colors.white,
+          );
+        } catch (_) {}
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<LoginState>(loginControllerProvider, _onStateChanged);
+    final loginState = ref.watch(loginControllerProvider);
+
     final size = MediaQuery.of(context).size;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final logoSize = context.responsive(mobile: 100.0, tablet: 120.0, desktop: 140.0);
-    final iconSize = context.responsive(mobile: 50.0, tablet: 60.0, desktop: 70.0);
+    final logoSize =
+        context.responsive(mobile: 100.0, tablet: 120.0, desktop: 140.0);
+    final iconSize =
+        context.responsive(mobile: 50.0, tablet: 60.0, desktop: 70.0);
 
     return Scaffold(
       body: Stack(
         children: [
-          // Gradient Background
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -84,7 +120,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               ),
             ),
           ),
-          // Decorative circles - responsive sizes
           Positioned(
             top: -100,
             right: -100,
@@ -109,12 +144,14 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               ),
             ),
           ),
-          // Main Content
           SafeArea(
             child: Center(
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxWidth: context.responsive(mobile: double.infinity, tablet: 600.0, desktop: 500.0),
+                  maxWidth: context.responsive(
+                      mobile: double.infinity,
+                      tablet: 600.0,
+                      desktop: 500.0),
                 ),
                 child: SingleChildScrollView(
                   padding: EdgeInsets.symmetric(
@@ -130,7 +167,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             SizedBox(height: size.height * 0.08),
-                            // Logo and Title Section
                             Center(
                               child: Column(
                                 children: [
@@ -146,10 +182,12 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                           AppColors.primaryDark,
                                         ],
                                       ),
-                                      borderRadius: BorderRadius.circular(context.responsiveFontSize(28)),
+                                      borderRadius: BorderRadius.circular(
+                                          context.responsiveFontSize(28)),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: AppColors.primary.withOpacity(0.3),
+                                          color:
+                                              AppColors.primary.withOpacity(0.3),
                                           blurRadius: 20,
                                           offset: const Offset(0, 10),
                                         ),
@@ -161,36 +199,35 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                       color: AppColors.secondary,
                                     ),
                                   ),
-                                  SizedBox(height: AppSpacing.responsiveLg(context)),
+                                  SizedBox(
+                                      height: AppSpacing.responsiveLg(context)),
                                   Text(
                                     AppStrings.welcomeBack,
-                                    style: AppTextStyles.h1Responsive(context).copyWith(
-                                      fontWeight: FontWeight.w800,
-                                    ),
+                                    style: AppTextStyles.h1Responsive(context)
+                                        .copyWith(fontWeight: FontWeight.w800),
                                     textAlign: TextAlign.center,
                                   ),
-                                  SizedBox(height: AppSpacing.responsiveSm(context)),
+                                  SizedBox(
+                                      height: AppSpacing.responsiveSm(context)),
                                   Text(
                                     AppStrings.signInToContinue,
-                                    style: AppTextStyles.bodyLargeResponsive(context).copyWith(
-                                      color: AppColors.textSecondary,
-                                    ),
+                                    style: AppTextStyles.bodyLargeResponsive(
+                                            context)
+                                        .copyWith(
+                                            color: AppColors.textSecondary),
                                     textAlign: TextAlign.center,
                                   ),
                                 ],
                               ),
                             ),
                             SizedBox(height: AppSpacing.responsiveXxl(context)),
-                            // Form Fields
                             CustomTextField(
                               label: AppStrings.emailAddress,
                               hint: AppStrings.emailHint,
                               controller: _emailController,
                               keyboardType: TextInputType.emailAddress,
-                              prefixIcon: Icon(
-                                Icons.email_outlined,
-                                color: AppColors.primary,
-                              ),
+                              prefixIcon: Icon(Icons.email_outlined,
+                                  color: AppColors.primary),
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return AppStrings.pleaseEnterEmail;
@@ -207,10 +244,8 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                               hint: AppStrings.passwordHint,
                               controller: _passwordController,
                               obscureText: _obscurePassword,
-                              prefixIcon: Icon(
-                                Icons.lock_outline_rounded,
-                                color: AppColors.primary,
-                              ),
+                              prefixIcon: Icon(Icons.lock_outline_rounded,
+                                  color: AppColors.primary),
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   _obscurePassword
@@ -218,11 +253,8 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                       : Icons.visibility_off_outlined,
                                   color: AppColors.textSecondary,
                                 ),
-                                onPressed: () {
-                                  setState(() {
-                                    _obscurePassword = !_obscurePassword;
-                                  });
-                                },
+                                onPressed: () => setState(
+                                    () => _obscurePassword = !_obscurePassword),
                               ),
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
@@ -238,18 +270,13 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                             Align(
                               alignment: Alignment.centerRight,
                               child: TextButton(
-                                onPressed: () {
-                                  Navigator.pushNamed(context, '/forgot-password');
-                                },
-                                style: TextButton.styleFrom(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: AppSpacing.responsiveSm(context),
-                                    vertical: AppSpacing.responsiveXs(context),
-                                  ),
-                                ),
+                                onPressed: () => Navigator.pushNamed(
+                                    context, '/forgot-password'),
                                 child: Text(
                                   AppStrings.forgotPassword,
-                                  style: AppTextStyles.labelLargeResponsive(context).copyWith(
+                                  style: AppTextStyles.labelLargeResponsive(
+                                          context)
+                                      .copyWith(
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -257,35 +284,32 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                               ),
                             ),
                             SizedBox(height: AppSpacing.responsiveXl(context)),
-                            // Login Button
                             CustomButton(
                               text: AppStrings.signIn,
-                              onPressed: _handleLogin,
+                              onPressed:
+                                  loginState.isLoading ? null : _handleLogin,
+                              isLoading: loginState.isLoading,
                             ),
                             SizedBox(height: AppSpacing.responsiveXl(context)),
-                            // Register Link
                             Center(
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
                                     AppStrings.dontHaveAccount,
-                                    style: AppTextStyles.bodyMediumResponsive(context).copyWith(
-                                      color: AppColors.textSecondary,
-                                    ),
+                                    style: AppTextStyles.bodyMediumResponsive(
+                                            context)
+                                        .copyWith(
+                                            color: AppColors.textSecondary),
                                   ),
                                   TextButton(
-                                    onPressed: () {
-                                      Navigator.pushNamed(context, '/register');
-                                    },
-                                    style: TextButton.styleFrom(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: AppSpacing.responsiveXs(context),
-                                      ),
-                                    ),
+                                    onPressed: () => Navigator.pushNamed(
+                                        context, '/register'),
                                     child: Text(
                                       AppStrings.signUp,
-                                      style: AppTextStyles.labelLargeResponsive(context).copyWith(
+                                      style: AppTextStyles.labelLargeResponsive(
+                                              context)
+                                          .copyWith(
                                         color: AppColors.primary,
                                         fontWeight: FontWeight.w700,
                                       ),

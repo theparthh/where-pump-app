@@ -23,8 +23,8 @@ class SlotChip extends StatelessWidget {
       onTap: isBooked ? null : onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.sm,
+          horizontal: AppSpacing.xs,
+          vertical: AppSpacing.xs,
         ),
         decoration: BoxDecoration(
           color: _getBackgroundColor(),
@@ -33,44 +33,73 @@ class SlotChip extends StatelessWidget {
             color: _getBorderColor(),
             width: isSelected ? 2 : 1,
           ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: AppColors.primary.withOpacity(0.2),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : [
-                  BoxShadow(
-                    color: AppColors.shadow,
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+          boxShadow: isBooked
+              ? null // No shadow for booked slots
+              : isSelected
+                  ? [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.2),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ]
+                  : [
+                      BoxShadow(
+                        color: AppColors.shadow,
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
         ),
-        child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              time,
-              style: AppTextStyles.labelMedium.copyWith(
-                color: _getTextColor(),
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                time,
+                style: AppTextStyles.labelMedium.copyWith(
+                  color: _getTextColor(),
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                  fontSize: 12,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 1,
               ),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
-          ),
+            const SizedBox(height: 2),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                isBooked ? 'Booked' : 'Expires in 15 min',
+                style: TextStyle(
+                  color: _getSubtitleColor(),
+                  fontSize: 8,
+                  fontWeight: FontWeight.w400,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 1,
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
+  Color _getSubtitleColor() {
+    if (isBooked) {
+      return Colors.grey.shade400; // Grey subtitle for booked slots
+    } else if (isSelected) {
+      return AppColors.surface.withOpacity(0.8);
+    } else {
+      return AppColors.textSecondary.withOpacity(0.7);
+    }
+  }
+
   Color _getBackgroundColor() {
     if (isBooked) {
-      return AppColors.surfaceVariant;
+      return Colors.grey.shade200; // Light grey for booked slots
     } else if (isSelected) {
       return AppColors.primary;
     } else {
@@ -80,7 +109,7 @@ class SlotChip extends StatelessWidget {
 
   Color _getBorderColor() {
     if (isBooked) {
-      return AppColors.border;
+      return Colors.grey.shade300; // Light grey border for booked slots
     } else if (isSelected) {
       return AppColors.primary;
     } else {
@@ -90,7 +119,7 @@ class SlotChip extends StatelessWidget {
 
   Color _getTextColor() {
     if (isBooked) {
-      return AppColors.textTertiary;
+      return Colors.grey.shade500; // Grey text for booked slots
     } else if (isSelected) {
       return AppColors.surface;
     } else {

@@ -7,12 +7,14 @@ class BottomActionBar extends StatelessWidget {
   final String buttonText;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool isLoading;
 
   const BottomActionBar({
     super.key,
     required this.buttonText,
     required this.onPressed,
     this.icon,
+    this.isLoading = false,
   });
 
   @override
@@ -31,7 +33,11 @@ class BottomActionBar extends StatelessWidget {
         ],
       ),
       child: SafeArea(
-        child: CustomButton(text: buttonText, onPressed: onPressed, icon: icon),
+        child: CustomButton(
+            text: buttonText,
+            onPressed: isLoading ? null : onPressed,
+            icon: icon,
+            isLoading: isLoading),
       ),
     );
   }

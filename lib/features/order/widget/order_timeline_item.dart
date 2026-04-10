@@ -7,12 +7,14 @@ class OrderTimelineItem extends StatelessWidget {
   final String title;
   final String time;
   final bool isCompleted;
+  final bool isLast;
 
   const OrderTimelineItem({
     super.key,
     required this.title,
     required this.time,
     required this.isCompleted,
+    this.isLast = false,
   });
 
   @override
@@ -33,7 +35,8 @@ class OrderTimelineItem extends StatelessWidget {
                   ? const Icon(Icons.check, size: 12, color: AppColors.surface)
                   : null,
             ),
-            Container(width: 2, height: 40, color: AppColors.border),
+            if (!isLast)
+              Container(width: 2, height: 40, color: AppColors.border),
           ],
         ),
         const SizedBox(width: AppSpacing.md),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/services/storage_service.dart';
 import 'features/common/theme/app_theme.dart';
 import 'features/common/theme/theme_manager.dart';
 import 'features/auth/view/splash_screen.dart';
@@ -19,7 +20,10 @@ import 'features/order/view/order_success_screen.dart';
 import 'features/order/view/order_details_screen.dart';
 import 'features/order/model/order_model.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await StorageService.init();
+
   runApp(
     const ProviderScope(
       child: WherePumpApp(),
@@ -52,43 +56,33 @@ class WherePumpApp extends ConsumerWidget {
           case '/register':
             return MaterialPageRoute(builder: (_) => const RegisterScreen());
           case '/forgot-password':
-            return MaterialPageRoute(
-              builder: (_) => const ForgotPasswordScreen(),
-            );
+            return MaterialPageRoute(builder: (_) => const ForgotPasswordScreen());
           case '/home':
             return MaterialPageRoute(builder: (_) => const MainNavigation());
           case '/station-details':
             final station = settings.arguments as StationModel;
-            return MaterialPageRoute(
-              builder: (_) => StationDetailsScreen(station: station),
-            );
+            return MaterialPageRoute(builder: (_) => StationDetailsScreen(station: station));
           case '/slot-selection':
             final station = settings.arguments as StationModel;
-            return MaterialPageRoute(
-              builder: (_) => SlotSelectionScreen(station: station),
-            );
+            return MaterialPageRoute(builder: (_) => SlotSelectionScreen(station: station));
           case '/order-summary':
             final args = settings.arguments as Map<String, dynamic>;
             return MaterialPageRoute(
               builder: (_) => OrderSummaryScreen(
                 station: args['station'] as StationModel,
                 slot: args['slot'] as SlotModel,
+                date: args['date'] as String?,
               ),
             );
           case '/place-order':
             final station = settings.arguments as StationModel;
-            return MaterialPageRoute(
-              builder: (_) => PlaceOrderScreen(station: station),
-            );
+            return MaterialPageRoute(builder: (_) => PlaceOrderScreen(station: station));
           case '/order-success':
-            return MaterialPageRoute(
-              builder: (_) => const OrderSuccessScreen(),
-            );
+            final order = settings.arguments as OrderModel?;
+            return MaterialPageRoute(builder: (_) => OrderSuccessScreen(order: order));
           case '/order-details':
             final order = settings.arguments as OrderModel;
-            return MaterialPageRoute(
-              builder: (_) => OrderDetailsScreen(order: order),
-            );
+            return MaterialPageRoute(builder: (_) => OrderDetailsScreen(order: order));
           case '/edit-profile':
             return MaterialPageRoute(builder: (_) => const EditProfileScreen());
           default:

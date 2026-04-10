@@ -48,27 +48,15 @@ class OrderStatusBadge extends StatelessWidget {
           color: AppColors.warning,
           icon: Icons.schedule,
         );
-      case OrderStatus.confirmed:
+      case OrderStatus.accepted:
         return _StatusConfig(
-          label: 'Confirmed',
+          label: 'Accepted',
           color: AppColors.info,
           icon: Icons.check_circle_outline,
         );
-      case OrderStatus.preparing:
+      case OrderStatus.delivered:
         return _StatusConfig(
-          label: 'Preparing',
-          color: AppColors.accent,
-          icon: Icons.hourglass_empty,
-        );
-      case OrderStatus.ready:
-        return _StatusConfig(
-          label: 'Ready',
-          color: AppColors.success,
-          icon: Icons.done_all,
-        );
-      case OrderStatus.completed:
-        return _StatusConfig(
-          label: 'Completed',
+          label: 'Delivered',
           color: AppColors.success,
           icon: Icons.check_circle,
         );

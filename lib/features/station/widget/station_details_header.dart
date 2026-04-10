@@ -141,6 +141,8 @@ class StationDetailsHeader extends StatelessWidget {
         return AppColors.brandIndian;
       case StationBrand.reliance:
         return AppColors.brandReliance;
+      case StationBrand.other:
+        return AppColors.primary;
     }
   }
 }

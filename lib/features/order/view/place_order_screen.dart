@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../station/model/station_model.dart';
@@ -9,17 +11,19 @@ import '../../common/theme/app_spacing.dart';
 import '../../common/theme/app_text_styles.dart';
 import '../../common/widgets/custom_button.dart';
 import '../../common/widgets/custom_text_field.dart';
+import '../controller/order_controller.dart';
+import '../state/order_state.dart';
 
-class PlaceOrderScreen extends StatefulWidget {
+class PlaceOrderScreen extends ConsumerStatefulWidget {
   final StationModel station;
 
   const PlaceOrderScreen({super.key, required this.station});
 
   @override
-  State<PlaceOrderScreen> createState() => _PlaceOrderScreenState();
+  ConsumerState<PlaceOrderScreen> createState() => _PlaceOrderScreenState();
 }
 
-class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
+class _PlaceOrderScreenState extends ConsumerState<PlaceOrderScreen> {
   final _formKey = GlobalKey<FormState>();
   final _quantityController = TextEditingController(text: '20');
   FuelType? _selectedFuelType;
@@ -55,6 +59,9 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
         case FuelType.powerPetrol:
           _pricePerLiter = 105.00;
           break;
+        case FuelType.cng:
+          _pricePerLiter = 75.00;
+          break;
         default:
           _pricePerLiter = 0;
       }
@@ -66,14 +73,52 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
     return quantity * _pricePerLiter;
   }
 
+  String _fuelTypeApiString(FuelType type) {
+    switch (type) {
+      case FuelType.petrol:
+        return 'Petrol';
+      case FuelType.diesel:
+        return 'Diesel';
+      case FuelType.cng:
+        return 'CNG';
+      case FuelType.powerPetrol:
+        return 'Power';
+      case FuelType.ev:
+        return 'Power';
+    }
+  }
+
   void _handlePlaceOrder() {
     if (_formKey.currentState!.validate() && _selectedFuelType != null) {
-      Navigator.pushNamed(context, '/order-success');
+      final quantity = double.tryParse(_quantityController.text) ?? 0;
+      // PlaceOrderScreen requires a slotId — navigate via slot selection instead
+      // This screen is a fallback; slot is required by API
+      Fluttertoast.showToast(
+        msg: 'Please select a slot first from station details',
+        backgroundColor: Colors.orange,
+        textColor: Colors.white,
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final orderState = ref.watch(placeOrderControllerProvider);
+
+    ref.listen<PlaceOrderState>(placeOrderControllerProvider, (_, next) {
+      if (next.isSuccess) {
+        Fluttertoast.showToast(msg: AppStrings.orderPlacedSuccess);
+        Navigator.pushNamedAndRemoveUntil(
+            context, '/order-success', (r) => r.settings.name == '/home');
+      } else if (next.isFailure) {
+        Fluttertoast.showToast(
+          msg: next.errorMessage ?? 'Failed to place order',
+          backgroundColor: Colors.red,
+          textColor: Colors.white,
+        );
+      }
+    });
+
     return Scaffold(
       backgroundColor: AppColors.secondary,
       appBar: AppBar(
@@ -82,12 +127,11 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
         title: Text(
           AppStrings.placeOrder,
           style: TextStyle(
-            color: AppColors.secondary,
-            fontWeight: FontWeight.w600,
-          ),
+              color: AppColors.secondary, fontWeight: FontWeight.w600),
         ),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.secondary),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: AppColors.secondary),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -122,8 +166,8 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
                   if (value == null || value.isEmpty) {
                     return AppStrings.pleaseEnterQuantity;
                   }
-                  final quantity = double.tryParse(value);
-                  if (quantity == null || quantity <= 0) {
+                  final q = double.tryParse(value);
+                  if (q == null || q <= 0) {
                     return AppStrings.pleaseEnterValidQuantity;
                   }
                   return null;
@@ -136,7 +180,11 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
                 totalAmount: _totalAmount,
               ),
               const SizedBox(height: AppSpacing.xxl),
-              CustomButton(text: AppStrings.confirmOrder, onPressed: _handlePlaceOrder),
+              CustomButton(
+                text: AppStrings.confirmOrder,
+                onPressed: orderState.isLoading ? null : _handlePlaceOrder,
+                isLoading: orderState.isLoading,
+              ),
             ],
           ),
         ),

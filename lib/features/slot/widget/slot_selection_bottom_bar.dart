@@ -53,7 +53,7 @@ class SlotSelectionBottomBar extends StatelessWidget {
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        'Selected: ${selectedSlot!.timeRange} (Pump $selectedPump)',
+                        'Selected time: ${selectedSlot!.startTime}',
                         style: AppTextStyles.labelLarge.copyWith(
                           color: AppColors.accent,
                           fontWeight: FontWeight.w600,

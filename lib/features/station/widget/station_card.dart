@@ -166,39 +166,39 @@ class StationCard extends StatelessWidget {
                         ),
                       ),
                       const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.ratingBackground,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: AppColors.ratingBorder,
-                            width: 1,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.star_rounded,
-                              size: 16,
-                              color: AppColors.ratingIcon,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              station.rating.toStringAsFixed(1),
-                              style: GoogleFonts.poppins(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.ratingText,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      // Container(
+                      //   padding: const EdgeInsets.symmetric(
+                      //     horizontal: 10,
+                      //     vertical: 6,
+                      //   ),
+                      //   decoration: BoxDecoration(
+                      //     color: AppColors.ratingBackground,
+                      //     borderRadius: BorderRadius.circular(8),
+                      //     border: Border.all(
+                      //       color: AppColors.ratingBorder,
+                      //       width: 1,
+                      //     ),
+                      //   ),
+                      //   child: Row(
+                      //     mainAxisSize: MainAxisSize.min,
+                      //     children: [
+                      //       const Icon(
+                      //         Icons.star_rounded,
+                      //         size: 16,
+                      //         color: AppColors.ratingIcon,
+                      //       ),
+                      //       const SizedBox(width: 4),
+                      //       Text(
+                      //         station.rating.toStringAsFixed(1),
+                      //         style: GoogleFonts.poppins(
+                      //           fontSize: 13,
+                      //           fontWeight: FontWeight.w700,
+                      //           color: AppColors.ratingText,
+                      //         ),
+                      //       ),
+                      //     ],
+                      //   ),
+                      // ),
                     ],
                   ),
                 ],
@@ -222,6 +222,8 @@ class StationCard extends StatelessWidget {
         return AppColors.brandIndian;
       case StationBrand.reliance:
         return AppColors.brandReliance;
+      case StationBrand.other:
+        return AppColors.primary;
     }
   }
 }

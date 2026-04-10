@@ -1,38 +1,69 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../common/theme/app_spacing.dart';
 import '../../common/theme/app_colors.dart';
 import '../../common/widgets/custom_button.dart';
 import '../../common/widgets/custom_text_field.dart';
+import '../controller/auth_controller.dart';
+import '../state/profile_state.dart';
 
-class EditProfileScreen extends StatefulWidget {
+class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});
 
   @override
-  State<EditProfileScreen> createState() => _EditProfileScreenState();
+  ConsumerState<EditProfileScreen> createState() => _EditProfileScreenState();
 }
 
-class _EditProfileScreenState extends State<EditProfileScreen> {
+class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController(text: 'John Doe');
-  final _emailController = TextEditingController(text: 'john.doe@example.com');
-  final _phoneController = TextEditingController(text: '+91 98765 43210');
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Pre-fill from existing profile state
+    final user = ref.read(profileControllerProvider).user;
+    if (user != null) {
+      _nameController.text = user.name;
+      _phoneController.text = user.phone ?? '';
+    }
+  }
 
   @override
   void dispose() {
     _nameController.dispose();
-    _emailController.dispose();
     _phoneController.dispose();
     super.dispose();
   }
 
   void _handleSave() {
     if (_formKey.currentState!.validate()) {
-      Navigator.pop(context);
+      ref.read(profileControllerProvider.notifier).updateProfile(
+            name: _nameController.text.trim(),
+            phone: _phoneController.text.trim(),
+          );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final profileState = ref.watch(profileControllerProvider);
+
+    ref.listen<ProfileState>(profileControllerProvider, (prev, next) {
+      if (next.isSuccess && prev?.isUpdating == true) {
+        Fluttertoast.showToast(msg: 'Profile updated successfully');
+        Navigator.pop(context);
+      } else if (next.isFailure && next.errorMessage != null) {
+        Fluttertoast.showToast(
+          msg: next.errorMessage!,
+          backgroundColor: Colors.red,
+          textColor: Colors.white,
+        );
+      }
+    });
+
     return Scaffold(
       backgroundColor: AppColors.secondary,
       appBar: AppBar(
@@ -41,12 +72,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         title: Text(
           'Edit Profile',
           style: TextStyle(
-            color: AppColors.secondary,
-            fontWeight: FontWeight.w600,
-          ),
+              color: AppColors.secondary, fontWeight: FontWeight.w600),
         ),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.secondary),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: AppColors.secondary),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -66,22 +96,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   if (value == null || value.isEmpty) {
                     return 'Please enter your name';
                   }
-                  return null;
-                },
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              CustomTextField(
-                label: 'Email',
-                hint: 'Enter your email',
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                prefixIcon: const Icon(Icons.email_outlined),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter your email';
-                  }
-                  if (!value.contains('@')) {
-                    return 'Please enter a valid email';
+                  if (value.length > 120) {
+                    return 'Name must be under 120 characters';
                   }
                   return null;
                 },
@@ -94,14 +110,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 keyboardType: TextInputType.phone,
                 prefixIcon: const Icon(Icons.phone_outlined),
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter your phone number';
+                  if (value != null && value.isNotEmpty && value.length > 20) {
+                    return 'Phone must be under 20 characters';
                   }
                   return null;
                 },
               ),
               const SizedBox(height: AppSpacing.xxl),
-              CustomButton(text: 'Save Changes', onPressed: _handleSave),
+              CustomButton(
+                text: 'Save Changes',
+                onPressed: profileState.isUpdating ? null : _handleSave,
+                isLoading: profileState.isUpdating,
+              ),
             ],
           ),
         ),

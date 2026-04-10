@@ -65,7 +65,7 @@ class StationDetailsScreen extends StatelessWidget {
                     text: AppStrings.openInGoogleMaps,
                     icon: Icons.map,
                     variant: ButtonVariant.outline,
-                    onPressed: () => _openInMaps(),
+                    onPressed: () => _openInMaps(context),
                   ),
                 ],
               ),
@@ -77,12 +77,25 @@ class StationDetailsScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _openInMaps() async {
-    final url = Uri.parse(
+  Future<void> _openInMaps(BuildContext context) async {
+    // Open station location in Google Maps
+    final googleMapsUrl = Uri.parse(
       'https://www.google.com/maps/search/?api=1&query=${station.latitude},${station.longitude}',
     );
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
+    
+    try {
+      // Launch URL directly - it will open in Maps app if available, otherwise browser
+      await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      // Handle any errors
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Unable to open maps: ${e.toString()}'),
+            backgroundColor: AppColors.error,
+          ),
+        );
+      }
     }
   }
 }

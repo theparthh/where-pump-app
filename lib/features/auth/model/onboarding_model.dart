@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Model representing a single onboarding page
 class OnboardingPageModel {
   final String title;
   final String description;

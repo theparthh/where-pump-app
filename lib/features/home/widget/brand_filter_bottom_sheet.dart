@@ -37,93 +37,95 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
           topRight: Radius.circular(AppSpacing.radiusXl),
         ),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Handle bar
-          Container(
-            margin: const EdgeInsets.only(top: AppSpacing.md),
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: AppColors.textTertiary.withOpacity(0.3),
-              borderRadius: BorderRadius.circular(2),
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Handle bar
+            Container(
+              margin: const EdgeInsets.only(top: AppSpacing.md),
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.textTertiary.withOpacity(0.3),
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          // Title
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('Filter by Brand', style: AppTextStyles.h3),
-                TextButton(
-                  onPressed: () {
-                    setState(() {
-                      _tempSelectedBrand = null;
-                    });
-                  },
-                  child: Text(
-                    'Clear',
-                    style: AppTextStyles.labelLarge.copyWith(
-                      color: AppColors.primary,
+            const SizedBox(height: AppSpacing.lg),
+            // Title
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Filter by Brand', style: AppTextStyles.h3),
+                  TextButton(
+                    onPressed: () {
+                      setState(() {
+                        _tempSelectedBrand = null;
+                      });
+                    },
+                    child: Text(
+                      'Clear',
+                      style: AppTextStyles.labelLarge.copyWith(
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          // Brand list
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
-              child: Column(
-                children: [
-                  _buildBrandOption(null, 'All Brands', Icons.grid_view_rounded),
-                  ...StationBrand.values.map((brand) {
-                    return _buildBrandOption(
-                      brand,
-                      _getBrandName(brand),
-                      Icons.local_gas_station_rounded,
-                    );
-                  }).toList(),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          // Apply button
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.screenPadding),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  widget.onBrandSelected(_tempSelectedBrand);
-                  Navigator.pop(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: AppColors.secondary,
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  ),
+            const SizedBox(height: AppSpacing.md),
+            // Brand list
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
+                child: Column(
+                  children: [
+                    _buildBrandOption(null, 'All Brands', Icons.grid_view_rounded),
+                    ...StationBrand.values.map((brand) {
+                      return _buildBrandOption(
+                        brand,
+                        _getBrandName(brand),
+                        Icons.local_gas_station_rounded,
+                      );
+                    }).toList(),
+                  ],
                 ),
-                child: Text(
-                  'Apply Filter',
-                  style: AppTextStyles.labelLarge.copyWith(
-                    color: AppColors.secondary,
-                    fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            // Apply button
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.screenPadding),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    widget.onBrandSelected(_tempSelectedBrand);
+                    Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.secondary,
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                    ),
+                  ),
+                  child: Text(
+                    'Apply Filter',
+                    style: AppTextStyles.labelLarge.copyWith(
+                      color: AppColors.secondary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-        ],
+            const SizedBox(height: AppSpacing.lg),
+          ],
+        ),
       ),
     );
   }
@@ -214,6 +216,8 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
         return 'Indian Oil';
       case StationBrand.reliance:
         return 'Reliance';
+      case StationBrand.other:
+        return 'Other';
     }
   }
 
@@ -229,6 +233,8 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
         return 'assets/Indian_Oil.png';
       case StationBrand.reliance:
         return 'assets/Reliance_Petroleum_Logo.png';
+      case StationBrand.other:
+        return '';
     }
   }
 
@@ -244,6 +250,8 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
         return AppColors.brandIndian;
       case StationBrand.reliance:
         return AppColors.brandReliance;
+      case StationBrand.other:
+        return AppColors.primary;
     }
   }
 }

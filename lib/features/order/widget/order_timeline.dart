@@ -12,6 +12,9 @@ class OrderTimeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isCancelled = order.status == OrderStatus.cancelled;
+    final bool isDelivered = order.status == OrderStatus.delivered;
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -21,24 +24,36 @@ class OrderTimeline extends StatelessWidget {
           title: 'Order Placed',
           time: DateFormat('dd MMM yyyy, hh:mm a').format(order.orderDate),
           isCompleted: true,
+          isLast: order.status == OrderStatus.pending,
         ),
-        if (order.status != OrderStatus.pending)
+        if (order.status == OrderStatus.accepted || order.status == OrderStatus.delivered)
           OrderTimelineItem(
-            title: 'Order Confirmed',
+            title: 'Order Accepted',
             time: DateFormat(
               'dd MMM yyyy, hh:mm a',
             ).format(order.orderDate.add(const Duration(minutes: 5))),
             isCompleted: true,
+            isLast: order.status == OrderStatus.accepted,
           ),
-        if (order.status == OrderStatus.completed)
+        if (order.status == OrderStatus.delivered)
           OrderTimelineItem(
-            title: 'Order Completed',
+            title: 'Order Delivered',
             time: order.completedDate != null
                 ? DateFormat(
                     'dd MMM yyyy, hh:mm a',
                   ).format(order.completedDate!)
                 : '-',
             isCompleted: true,
+            isLast: true,
+          ),
+        if (order.status == OrderStatus.cancelled)
+          OrderTimelineItem(
+            title: 'Order Cancelled',
+            time: DateFormat(
+              'dd MMM yyyy, hh:mm a',
+            ).format(order.orderDate.add(const Duration(minutes: 2))),
+            isCompleted: true,
+            isLast: true,
           ),
       ],
     );

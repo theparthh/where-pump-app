@@ -37,6 +37,11 @@ class StationFuelTypeBadge extends StatelessWidget {
         color = AppColors.fuelPowerPetrol;
         label = AppStrings.powerPetrolAvailable;
         break;
+      case FuelType.cng:
+        icon = Icons.air;
+        color = AppColors.fuelDiesel;
+        label = 'CNG Available';
+        break;
     }
 
     return Container(

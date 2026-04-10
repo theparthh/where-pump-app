@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../../../core/constants/pref_keys.dart';
+import '../../../core/constants/secure_storage_keys.dart';
+import '../../../core/services/storage_service.dart';
 import '../../../core/utils/responsive_utils.dart';
 import '../../common/theme/app_colors.dart';
 import '../../common/theme/app_text_styles.dart';
@@ -12,17 +16,44 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  static const _storage = FlutterSecureStorage(
+    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+  );
+
   @override
   void initState() {
     super.initState();
-    _navigateToOnboarding();
+    _checkAuthAndNavigate();
   }
 
-  Future<void> _navigateToOnboarding() async {
-    await Future.delayed(const Duration(seconds: 2));
-    if (mounted) {
+  Future<void> _checkAuthAndNavigate() async {
+    await Future.delayed(const Duration(milliseconds: 1500));
+
+    if (!mounted) return;
+
+    // Check for valid token in secure storage
+    final token = await _storage.read(key: SecureStorageKeys.authToken);
+    final isLogin = StorageService.getBool(PrefKeys.isLogin);
+
+    // Navigate based on token validity
+    if (token != null && token.isNotEmpty && isLogin) {
+      Navigator.pushReplacementNamed(context, '/home');
+    } else {
+      // Clear any stale data if token is missing
+      if (isLogin) {
+        await _clearAuthData();
+      }
       Navigator.pushReplacementNamed(context, '/onboarding');
     }
+  }
+
+  Future<void> _clearAuthData() async {
+    await _storage.delete(key: SecureStorageKeys.authToken);
+    await StorageService.setBool(PrefKeys.isLogin, false);
+    await StorageService.remove(PrefKeys.authToken);
+    await StorageService.remove(PrefKeys.userId);
+    await StorageService.remove(PrefKeys.userName);
+    await StorageService.remove(PrefKeys.userEmail);
   }
 
   @override

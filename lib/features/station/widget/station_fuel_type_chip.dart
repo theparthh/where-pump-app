@@ -36,6 +36,11 @@ class StationFuelTypeChip extends StatelessWidget {
         color = AppColors.fuelPowerPetrol;
         icon = Icons.bolt_rounded;
         break;
+      case FuelType.cng:
+        label = 'CNG';
+        color = AppColors.fuelDiesel;
+        icon = Icons.air_rounded;
+        break;
     }
 
     return Container(

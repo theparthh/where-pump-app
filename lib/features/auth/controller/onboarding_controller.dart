@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../state/onboarding_state.dart';
 import '../repository/onboarding_repository.dart';
 
-/// Controller for onboarding screen
 class OnboardingController extends StateNotifier<OnboardingState> {
   final PageController pageController;
 
@@ -13,7 +12,6 @@ class OnboardingController extends StateNotifier<OnboardingState> {
           pages: OnboardingRepository.getOnboardingPages(),
         ));
 
-  /// Initialize the controller
   void initialize() {
     state = state.copyWith(
       pages: OnboardingRepository.getOnboardingPages(),
@@ -22,7 +20,6 @@ class OnboardingController extends StateNotifier<OnboardingState> {
     );
   }
 
-  /// Handle page change
   void onPageChanged(int page) {
     state = state.copyWith(
       currentPage: page,
@@ -30,7 +27,6 @@ class OnboardingController extends StateNotifier<OnboardingState> {
     );
   }
 
-  /// Go to next page
   Future<void> nextPage() async {
     if (state.isLastPage) {
       return;
@@ -42,7 +38,6 @@ class OnboardingController extends StateNotifier<OnboardingState> {
     );
   }
 
-  /// Go to previous page
   Future<void> previousPage() async {
     if (state.currentPage == 0) {
       return;
@@ -85,7 +80,6 @@ class OnboardingController extends StateNotifier<OnboardingState> {
   }
 }
 
-/// Provider for onboarding controller
 final onboardingControllerProvider =
     StateNotifierProvider.autoDispose<OnboardingController, OnboardingState>(
   (ref) {
@@ -95,7 +89,6 @@ final onboardingControllerProvider =
   },
 );
 
-/// Provider for page controller
 final pageControllerProvider = Provider.autoDispose<PageController>((ref) {
   final controller = ref.watch(onboardingControllerProvider.notifier);
   return controller.pageController;

@@ -81,6 +81,8 @@ class FuelTypeSelector extends StatelessWidget {
         return Icons.electric_bolt;
       case FuelType.powerPetrol:
         return Icons.bolt;
+      case FuelType.cng:
+        return Icons.air;
     }
   }
 
@@ -94,6 +96,8 @@ class FuelTypeSelector extends StatelessWidget {
         return 'EV Charging';
       case FuelType.powerPetrol:
         return 'Power Petrol';
+      case FuelType.cng:
+        return 'CNG';
     }
   }
 }

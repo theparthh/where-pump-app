@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../common/theme/app_text_styles.dart';
 import '../../common/widgets/custom_button.dart';
 import '../../common/widgets/custom_text_field.dart';
+import '../controller/auth_controller.dart';
+import '../state/register_state.dart';
+// ignore: unused_import
+import '../state/login_state.dart';
 
-class RegisterScreen extends StatefulWidget {
+class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
 
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  ConsumerState<RegisterScreen> createState() => _RegisterScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> with SingleTickerProviderStateMixin {
+class _RegisterScreenState extends ConsumerState<RegisterScreen> with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -52,12 +58,44 @@ class _RegisterScreenState extends State<RegisterScreen> with SingleTickerProvid
 
   void _handleRegister() {
     if (_formKey.currentState!.validate()) {
-      Navigator.pushReplacementNamed(context, '/home');
+      ref.read(registerControllerProvider.notifier).register(
+            fullName: _nameController.text.trim(),
+            email: _emailController.text.trim(),
+            phone: _phoneController.text.trim(),
+            password: _passwordController.text,
+          );
+    }
+  }
+
+  void _listenToRegisterState(RegisterState? prev, RegisterState next) {
+    if (next.isSuccess) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          Fluttertoast.showToast(msg: 'Registration successful!');
+        } catch (_) {}
+        Navigator.pushReplacementNamed(context, '/home');
+      });
+    } else if (next.isFailure) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          Fluttertoast.showToast(
+            msg: next.errorMessage ?? 'Registration failed',
+            backgroundColor: Colors.red,
+            textColor: Colors.white,
+          );
+        } catch (_) {}
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    // Listen to state changes
+    ref.listen<RegisterState>(registerControllerProvider, _listenToRegisterState);
+
+    final registerState = ref.watch(registerControllerProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -298,7 +336,8 @@ class _RegisterScreenState extends State<RegisterScreen> with SingleTickerProvid
                               // Register Button
                               CustomButton(
                                 text: AppStrings.createAccount,
-                                onPressed: _handleRegister,
+                                onPressed: registerState.isLoading ? null : _handleRegister,
+                                isLoading: registerState.isLoading,
                               ),
                               const SizedBox(height: 32),
                               // Login Link
