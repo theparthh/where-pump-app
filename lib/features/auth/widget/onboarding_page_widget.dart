@@ -47,7 +47,7 @@ class OnboardingPageWidget extends StatelessWidget {
                 width: containerSize,
                 height: containerSize,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, size: iconSize, color: AppColors.primary),

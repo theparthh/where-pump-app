@@ -12,9 +12,6 @@ class OrderTimeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isCancelled = order.status == OrderStatus.cancelled;
-    final bool isDelivered = order.status == OrderStatus.delivered;
-    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

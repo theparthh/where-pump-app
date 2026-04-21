@@ -73,24 +73,9 @@ class _PlaceOrderScreenState extends ConsumerState<PlaceOrderScreen> {
     return quantity * _pricePerLiter;
   }
 
-  String _fuelTypeApiString(FuelType type) {
-    switch (type) {
-      case FuelType.petrol:
-        return 'Petrol';
-      case FuelType.diesel:
-        return 'Diesel';
-      case FuelType.cng:
-        return 'CNG';
-      case FuelType.powerPetrol:
-        return 'Power';
-      case FuelType.ev:
-        return 'Power';
-    }
-  }
 
   void _handlePlaceOrder() {
     if (_formKey.currentState!.validate() && _selectedFuelType != null) {
-      final quantity = double.tryParse(_quantityController.text) ?? 0;
       // PlaceOrderScreen requires a slotId — navigate via slot selection instead
       // This screen is a fallback; slot is required by API
       Fluttertoast.showToast(

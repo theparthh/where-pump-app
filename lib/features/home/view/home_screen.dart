@@ -57,22 +57,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         );
   }
 
-  String? _fuelTypeApiString(FuelType? type) {
-    if (type == null) return null;
-    switch (type) {
-      case FuelType.petrol:
-        return 'Petrol';
-      case FuelType.diesel:
-        return 'Diesel';
-      case FuelType.cng:
-        return 'CNG';
-      case FuelType.powerPetrol:
-        return 'Power';
-      case FuelType.ev:
-        return 'Power';
-    }
-  }
-
   void _handleFilterByFuelType(FuelType? fuelType) {
     setState(() => _selectedFuelType = fuelType);
     // No need to reload - filtering happens client-side

@@ -130,7 +130,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> with SingleTick
               height: 250,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.primary.withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
               ),
             ),
           ),
@@ -142,7 +142,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> with SingleTick
               height: 350,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.primary.withOpacity(0.05),
+                color: AppColors.primary.withValues(alpha: 0.05),
               ),
             ),
           ),
@@ -161,7 +161,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> with SingleTick
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withOpacity(0.1),
+                              color: AppColors.primary.withValues(alpha: 0.1),
                               blurRadius: 10,
                               offset: const Offset(0, 2),
                             ),
@@ -212,7 +212,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> with SingleTick
                                         borderRadius: BorderRadius.circular(24),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: AppColors.primary.withOpacity(0.3),
+                                            color: AppColors.primary.withValues(alpha: 0.3),
                                             blurRadius: 20,
                                             offset: const Offset(0, 10),
                                           ),

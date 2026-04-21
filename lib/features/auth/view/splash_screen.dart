@@ -35,6 +35,8 @@ class _SplashScreenState extends State<SplashScreen> {
     final token = await _storage.read(key: SecureStorageKeys.authToken);
     final isLogin = StorageService.getBool(PrefKeys.isLogin);
 
+    if (!mounted) return;
+
     // Navigate based on token validity
     if (token != null && token.isNotEmpty && isLogin) {
       Navigator.pushReplacementNamed(context, '/home');
@@ -43,6 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
       if (isLogin) {
         await _clearAuthData();
       }
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, '/onboarding');
     }
   }
@@ -81,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen> {
             Text(
               'Find fuel stations near you',
               style: AppTextStyles.bodyMediumResponsive(context).copyWith(
-                color: AppColors.surface.withOpacity(0.8),
+                color: AppColors.surface.withValues(alpha: 0.8),
               ),
               textAlign: TextAlign.center,
             ),

@@ -49,8 +49,8 @@ class StationDetailsHeader extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: station.isOpen
-                      ? AppColors.successLight.withOpacity(0.1)
-                      : AppColors.errorLight.withOpacity(0.1),
+                      ? AppColors.successLight.withValues(alpha: 0.1)
+                      : AppColors.errorLight.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
                   border: Border.all(
                     color: station.isOpen

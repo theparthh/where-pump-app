@@ -128,7 +128,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
               height: context.responsive(mobile: 300.0, tablet: 400.0),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.primary.withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
               ),
             ),
           ),
@@ -140,7 +140,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
               height: context.responsive(mobile: 400.0, tablet: 500.0),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.primary.withOpacity(0.05),
+                color: AppColors.primary.withValues(alpha: 0.05),
               ),
             ),
           ),
@@ -187,7 +187,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                       boxShadow: [
                                         BoxShadow(
                                           color:
-                                              AppColors.primary.withOpacity(0.3),
+                                              AppColors.primary.withValues(alpha: 0.3),
                                           blurRadius: 20,
                                           offset: const Offset(0, 10),
                                         ),

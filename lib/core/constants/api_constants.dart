@@ -2,8 +2,8 @@ class ApiConstants {
   ApiConstants._();
 
   // Change this to your server IP/host. Use 10.0.2.2 for Android emulator localhost.
-  static const String baseUrl = 'http://192.168.29.212:8088/';
-
+  static const String baseUrl = 'http://172.20.10.4:8089/';
+// 172.20.10.4
   // Auth
   static const String login = 'api/auth/login';
   static const String register = 'api/auth/register';

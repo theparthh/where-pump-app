@@ -47,7 +47,7 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: AppColors.textTertiary.withOpacity(0.3),
+                color: AppColors.textTertiary.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -89,7 +89,7 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
                         _getBrandName(brand),
                         Icons.local_gas_station_rounded,
                       );
-                    }).toList(),
+                    }),
                   ],
                 ),
               ),
@@ -145,7 +145,7 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.primary.withOpacity(0.1)
+              ? AppColors.primary.withValues(alpha: 0.1)
               : AppColors.surface,
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           border: Border.all(
@@ -161,7 +161,7 @@ class _BrandFilterBottomSheetState extends State<BrandFilterBottomSheet> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                border: Border.all(color: AppColors.border.withOpacity(0.3)),
+                border: Border.all(color: AppColors.border.withValues(alpha: 0.3)),
               ),
               padding: const EdgeInsets.all(6),
               child: brand != null

@@ -38,7 +38,7 @@ class SlotChip extends StatelessWidget {
               : isSelected
                   ? [
                       BoxShadow(
-                        color: AppColors.primary.withOpacity(0.2),
+                        color: AppColors.primary.withValues(alpha: 0.2),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -91,9 +91,9 @@ class SlotChip extends StatelessWidget {
     if (isBooked) {
       return Colors.grey.shade400; // Grey subtitle for booked slots
     } else if (isSelected) {
-      return AppColors.surface.withOpacity(0.8);
+      return AppColors.surface.withValues(alpha: 0.8);
     } else {
-      return AppColors.textSecondary.withOpacity(0.7);
+      return AppColors.textSecondary.withValues(alpha: 0.7);
     }
   }
 

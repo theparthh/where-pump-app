@@ -14,8 +14,8 @@ class StationStatusBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: isOpen
-            ? AppColors.successLight.withOpacity(0.1)
-            : AppColors.errorLight.withOpacity(0.1),
+            ? AppColors.successLight.withValues(alpha: 0.1)
+            : AppColors.errorLight.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isOpen ? AppColors.successLight : AppColors.errorLight,

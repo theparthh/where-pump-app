@@ -97,7 +97,7 @@ class _MainNavigationState extends State<MainNavigation> with TickerProviderStat
           color: AppColors.secondary,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               blurRadius: 20,
               offset: const Offset(0, -5),
             ),
@@ -159,7 +159,7 @@ class _ModernNavItem extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
               color: isSelected
-                  ? AppColors.primary.withOpacity(0.15)
+                  ? AppColors.primary.withValues(alpha: 0.15)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(20),
             ),
@@ -176,7 +176,7 @@ class _ModernNavItem extends StatelessWidget {
                         height: 40 + (animation.value * 8),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.primary.withOpacity(0.2 * animation.value),
+                          color: AppColors.primary.withValues(alpha: 0.2 * animation.value),
                         ),
                       ),
                     // Icon
